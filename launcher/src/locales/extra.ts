@@ -650,7 +650,6 @@ export const extraLocales: Partial<Record<Language, Record<string, string>>> = {
     "Auto · uses built-in mfg/MFGUnlocker.dll": "Авто · используется встроенный mfg/MFGUnlocker.dll",
     "Clear": "Очистить",
     "256": "256",
-    "Graphics settings are locked to the \"{0}\" preset. To modify individual options, enable Override.": "Настройки графики заблокированы предустановкой «{0}». Чтобы изменить отдельные параметры, включите Override.",
     "Update AMD Adrenalin driver to {0}+ before launching": "Перед запуском обновите драйвер AMD Adrenalin до версии {0} или новее.",
     "Hold Alt + mouse or use I/J/K/L for 360° minigames (hotwiring, lockpicking, fishing)": "Удерживайте Alt и двигайте мышью или используйте I/J/K/L для управления в мини-играх на 360° (взлом замков, вскрытие машин, рыбалка).",
     " (will be created on edit)": " (будет создан при изменении)",
