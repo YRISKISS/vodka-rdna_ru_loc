@@ -47,11 +47,6 @@ jobs:
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Cache Rust dependencies
-        uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: launcher/src-tauri -> target
-
       - name: Build launcher
         working-directory: launcher
         run: pnpm tauri build --no-bundle
