@@ -703,7 +703,14 @@ export const extraLocales: Partial<Record<Language, Record<string, string>>> = {
     "Boost": "Усиление",
     "Full": "Полный",
     "−1 Level": "−1 уровень",
-    "−2 Levels": "−2 уровня"
+    "−2 Levels": "−2 уровня",
+    "Checking…": "Проверка…",
+    "Optional": "Необязательно",
+    "Not set": "Не задано",
+    "Checking runtimes…": "Проверка компонентов…",
+    "Found automatically when placed beside the launcher": "Обнаруживается автоматически, если находится рядом с лаунчером",
+    "Locate vodka.exe": "Найти vodka.exe",
+    "Change": "Изменить"
   },
   it: {
     Play: 'Gioca',
