@@ -37,8 +37,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
-          cache-dependency-path: launcher/pnpm-lock.yaml
 
       - name: Install frontend dependencies
         working-directory: launcher
@@ -49,12 +47,12 @@ jobs:
 
       - name: Build launcher
         working-directory: launcher
-        run: pnpm tauri build --no-bundle
+        run: pnpm tauri build
 
-      - name: Upload Windows executable
+      - name: Upload complete Windows installer
         uses: actions/upload-artifact@v4
         with:
-          name: VODKA-Russian-Launcher-Windows-x64
-          path: launcher/src-tauri/target/release/larp-launcher.exe
+          name: VODKA-Russian-Launcher-Windows-x64-Full
+          path: launcher/src-tauri/target/release/bundle/nsis/*.exe
           if-no-files-found: error
           retention-days: 14
