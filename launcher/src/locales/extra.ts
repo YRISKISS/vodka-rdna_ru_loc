@@ -357,7 +357,7 @@ export const extraLocales: Partial<Record<Language, Record<string, string>>> = {
     Auto: 'Авто',
     'Join Fluxer': 'Присоединиться к Fluxer',
     'VODKA community': 'Сообщество VODKA',
-    'Support VODKA': 'Поддержать VODKA',,
+    'Support VODKA': 'Поддержать VODKA',
     "Unknown CPU": "Неизвестный процессор",
     "Compute {0}": "Вычислительные блоки: {0}",
     "Architecture: {0}": "Архитектура: {0}",
