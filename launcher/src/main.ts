@@ -1431,13 +1431,13 @@ function renderFirstRunSetup(): string {
         <li class="setup-step ${step2Done ? 'done' : step1Done ? 'now' : ''}">
           <span class="step-num">${step2Done ? icons.check : '2'}</span>
           <div class="step-copy">
-            <strong>Locate vodka.exe</strong>
+            <strong>${esc(t('Locate vodka.exe'))}</strong>
             <small class="${pathStates.larpExe.state === 'error' ? 'bad' : ''}">${esc(
-              step2Done ? config.paths.larpExe : pathStates.larpExe.state === 'error' ? pathStates.larpExe.detail : 'Found automatically when placed beside the launcher',
+              step2Done ? config.paths.larpExe : pathStates.larpExe.state === 'error' ? pathStates.larpExe.detail : t('Found automatically when placed beside the launcher'),
             )}</small>
           </div>
           <button type="button" class="btn ${step2Done ? 'sm' : step1Done ? 'primary sm' : 'sm'}" data-pick="larpExe">
-            ${icons.folder}<span>${step2Done ? 'Change' : 'Browse'}</span>
+            ${icons.folder}<span>${esc(t(step2Done ? 'Change' : 'Browse'))}</span>
           </button>
         </li>
       </ol>
@@ -1604,12 +1604,12 @@ function renderFactsBarInner(): string {
   const gpuShort = compactGpuName(hardware?.gpu)
   const vram = hardware?.vramBytes != null ? formatBytes(hardware.vramBytes) : ''
   const gpuLine = vram ? `${gpuShort} · ${vram}` : gpuShort
-  const gameName = config.paths.gameDir ? baseName(config.paths.gameDir) : 'Not set'
+  const gameName = config.paths.gameDir ? baseName(config.paths.gameDir) : t('Not set')
   const verifiedCount = coreRuntimes().filter(p => p.status === 'Verified').length
   const totalCount = coreRuntimes().length || CORE_RUNTIME_IDS.size
   const rtOk = runtimesChecked && verifiedCount === totalCount
   const rtLabel = !runtimesChecked
-    ? 'Checking runtimes…'
+    ? t('Checking runtimes…')
     : rtOk
       ? `${verifiedCount}/${totalCount} runtimes verified`
       : `${totalCount - verifiedCount} runtime${totalCount - verifiedCount === 1 ? '' : 's'} missing`
