@@ -845,6 +845,17 @@ export const extraLocales: Partial<Record<Language, Record<string, string>>> = {
     "Strength of the motion blur, a factor on its length (the title's default is 1).": "Интенсивность размытия в движении — множитель его длины (стандартное значение игры — 1).",
     "The picture's gamma, 2.4 at the title's default of 15 (gamma x 0.0533 + 1.6).": "Гамма изображения: при стандартном значении игры 15 она равна 2.4 (гамма × 0.0533 + 1.6).",
     "Display refreshes a frame; it sets the frame rate only while the frame-rate cap is 0.": "Количество обновлений дисплея на один кадр. Определяет частоту кадров только при нулевом ограничении FPS.",
+
+    "Hardware": "Аппаратное обеспечение",
+    "Native / DLAA (Experimental)": "Нативный режим / DLAA (экспериментальный)",
+    "Quality": "Качество",
+    "Balanced": "Сбалансированный",
+    "Perf": "Производительность",
+    "Ultra Quality": "Ультракачество",
+    "Ultra Perf": "Ультрапроизводительность",
+    "Low": "Низкий",
+    "High": "Высокий",
+    "Ultra": "Ультра",
   },
   it: {
     Play: 'Gioca',
