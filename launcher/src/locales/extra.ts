@@ -789,6 +789,7 @@ export const extraLocales: Partial<Record<Language, Record<string, string>>> = {
     '−1 Level': 'На 1 уровень ниже',
     '−2 Levels': 'На 2 уровня ниже',
     'Options in ultrawide\\uw-options.ini.': 'Параметры находятся в ultrawide\\uw-options.ini.',
+    "Loads the bundled VI-Ultrawide mod by outcome: renders at your monitor's own resolution (21:9, 32:9) with the HUD and menus fitted to it. Options in ultrawide\\uw-options.ini.": "Загружает встроенный мод VI-Ultrawide: игра выводится в родном разрешении широкоформатного монитора (21:9, 32:9), а интерфейс и меню подстраиваются под экран. Настройки находятся в ultrawide\\uw-options.ini.",
   },
   it: {
     Play: 'Gioca',
