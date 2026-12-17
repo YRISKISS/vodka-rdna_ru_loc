@@ -1,0 +1,65 @@
+name: Build Russian Windows launcher
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - russian-translation-1.4.2-pre.3
+    paths:
+      - "launcher/**"
+      - ".github/workflows/build-russian-launcher.yml"
+      - "rust-toolchain.toml"
+      - "Cargo.toml"
+      - "Cargo.lock"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: russian-launcher-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Windows x64 launcher
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: launcher/pnpm-lock.yaml
+
+      - name: Install frontend dependencies
+        working-directory: launcher
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: launcher/src-tauri -> target
+
+      - name: Build launcher
+        working-directory: launcher
+        run: pnpm tauri build --no-bundle
+
+      - name: Upload Windows executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: VODKA-Russian-Launcher-Windows-x64
+          path: launcher/src-tauri/target/release/larp-launcher.exe
+          if-no-files-found: error
+          retention-days: 14
